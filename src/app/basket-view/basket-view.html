@@ -1,0 +1,62 @@
+<div class="container py-5">
+  <h2 class="mb-4 text-center">🛒 Mon Panier</h2>
+
+  <!-- CHANGEMENT DE LOGIQUE ICI -->
+  
+  <!-- CAS A : On est en mode Paiement (on reste ici même si le panier se vide à la fin) -->
+  @if (showCheckout()) {
+    <div class="mb-3">
+      <!-- On ne montre le bouton retour que si on n'a pas encore validé (optionnel) -->
+      <button (click)="showCheckout.set(false)" class="btn btn-sm btn-link text-decoration-none">
+        ← Retour à la liste
+      </button>
+    </div>
+    
+    <app-checkout-form />
+  } 
+  
+  <!-- CAS B : On n'est pas en mode paiement, on regarde si le panier est plein -->
+  @else if (items().length > 0) {
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th class="text-end">Prix</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of items(); track $index) {
+              <tr>
+                <td>{{ product.title }}</td>
+                <td class="text-end">{{ product.price }} €</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr class="fw-bold fs-5">
+              <td>Total</td>
+              <td class="text-end text-primary">{{ total() |  currency }} €</td>
+            </tr>
+          </tfoot>
+        </table>
+        
+        <div class="d-flex justify-content-between mt-4">
+          <a routerLink="/catalog" class="btn btn-outline-secondary">Continuer mes achats</a>
+          <button (click)="goToCheckout()" class="btn btn-success btn-lg px-5">
+            Commander
+          </button>
+        </div>
+      </div>
+    </div>
+  } 
+
+  <!-- CAS C : Le panier est vraiment vide et on n'est pas en train de payer -->
+  @else {
+    <div class="text-center py-5 shadow-sm border rounded bg-light">
+      <p class="fs-4 text-muted">Votre panier est vide</p>
+      <a routerLink="/catalog" class="btn btn-primary btn-lg">Découvrir le catalogue</a>
+    </div>
+  }
+</div>

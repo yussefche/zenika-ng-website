@@ -1,0 +1,59 @@
+<!-- CONDITION 1 : Le Formulaire -->
+@if (!isSuccess()) {
+  <div class="card mt-3 shadow-sm">
+    <div class="card-header bg-primary text-white">Paiement</div>
+    <div class="card-body">
+      <form #f="ngForm" (ngSubmit)="onSubmit(f.value)">
+        <!-- Champ Nom -->
+        <div class="mb-2">
+          <label class="form-label">Nom</label>
+          <input name="name" ngModel required #name="ngModel" 
+                 class="form-control" [class.is-invalid]="name.touched && name.invalid" />
+          <span class="invalid-feedback">Le nom est obligatoire</span>
+        </div>
+
+        <!-- Champ Adresse -->
+        <div class="mb-2">
+          <label class="form-label">Adresse</label>
+          <textarea name="address" ngModel required #addr="ngModel" 
+                    class="form-control" [class.is-invalid]="addr.touched && addr.invalid"></textarea>
+          <span class="invalid-feedback">L'adresse est obligatoire</span>
+        </div>
+
+        <!-- Champ Carte de crédit (Format 16 chiffres) -->
+        <div class="mb-2">
+          <label class="form-label">Carte de crédit (16 chiffres)</label>
+          <input name="creditCard" ngModel required 
+                 pattern="^[0-9]{16}$" 
+                 placeholder="Ex: 1234567812345678"
+                 #card="ngModel" 
+                 class="form-control" 
+                 [class.is-invalid]="card.touched && card.invalid"
+                 [class.is-valid]="card.touched && card.valid" />
+          <div class="invalid-feedback">Veuillez entrer les 16 chiffres de votre carte</div>
+          @if (card.touched && card.valid) {
+            <div class="valid-feedback">Format valide !</div>
+          }
+        </div>
+
+        <div class="mt-3 text-end">
+          <!-- Le bouton devient cliquable SEULEMENT si tout est vert -->
+          <button type="submit" class="btn btn-success" [disabled]="f.invalid">
+            Valider le paiement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- CONDITION 2 : Le Succès -->
+@if (isSuccess()) {
+  <div class="mt-3 alert alert-success border-2 shadow text-center" role="alert">
+    <h4 class="alert-heading">Confirmation de la commande 🎉</h4>
+    <p class="fs-5">Merci pour votre achat !</p>
+    <p>n° de transaction : <strong>{{ orderNumber() }}</strong></p>
+    <hr />
+    <a class="btn btn-primary" routerLink="/catalog">Retourner au catalogue</a>
+  </div>
+}

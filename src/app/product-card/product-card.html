@@ -1,0 +1,14 @@
+<div class="card h-100 text-center">
+  <img [src]="product().photo" class="card-img-top" [alt]="product().title" style="height: 200px; object-fit: contain;">
+  <div class="card-body">
+    <h5 class="card-title text-primary">{{ product().title }}</h5>
+    <p class="card-text text-muted">{{ product().description }}</p>
+    <p class="fw-bold fs-4">{{ product().price }} €</p>
+    
+    <button (click)="addToBasket.emit(product())" 
+            class="btn btn-primary w-100" 
+            [disabled]="product().stock === 0">
+      {{ product().stock > 0 ? 'Ajouter au panier' : 'Rupture de stock' }}
+    </button>
+  </div>
+</div>
